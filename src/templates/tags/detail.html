@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>タグ詳細 - {{ tag.name }}</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topbar">
+    <a href="/">ホーム</a>
+    <a href="/upload">アップロード</a>
+    <a href="/images">画像</a>
+    <a href="/image-groups">画像グループ</a>
+    <a href="/tags">タグ</a>
+</div>
+
+<h1>{{ tag.name }}</h1>
+
+<p>日本語: {{ tag.name_ja }}</p>
+
+<p>カテゴリ: {{ tag.category }}</p>
+
+<p>使用数: {{ count }}</p>
+
+<h2>タグを編集</h2>
+
+<form
+    action="/tags/{{ tag.id }}/update"
+    method="post"
+>
+
+    <label>日本語</label>
+
+    <input
+        type="text"
+        name="name_ja"
+        value="{{ tag.name_ja or '' }}"
+    >
+
+    <label>カテゴリ</label>
+
+    <input
+        type="text"
+        name="category"
+        value="{{ tag.category or '' }}"
+    >
+
+    <button type="submit">
+        保存
+    </button>
+
+<h2>関連画像</h2>
+
+<div class="grid">
+
+{% for image in images %}
+
+<a
+    href="/images/{{ image.id }}"
+    class="card"
+>
+    <img src="{{ image.file_path }}">
+</a>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

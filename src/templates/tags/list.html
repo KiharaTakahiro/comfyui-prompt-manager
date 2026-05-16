@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>タグ一覧</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topbar">
+    <a href="/">ホーム</a>
+    <a href="/upload">アップロード</a>
+    <a href="/images">画像</a>
+    <a href="/image-groups">画像グループ</a>
+    <a href="/tags">タグ</a>
+</div>
+
+<h1>タグ一覧</h1>
+
+<table class="tag-table">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>タグ</th>
+            <th>日本語</th>
+            <th>カテゴリ</th>
+            <th>使用数</th>
+            <th>プレビュー</th>
+        </tr>
+    </thead>
+
+<tbody>
+
+{% for item in tags %}
+
+<tr>
+
+    <td>{{ item.tag.id }}</td>
+
+    <td>
+        <a href="/tags/{{ item.tag.id }}">
+            {{ item.tag.name }}
+        </a>
+    </td>
+
+    <td>{{ item.tag.name_ja }}</td>
+
+    <td>{{ item.tag.category }}</td>
+
+    <td>{{ item.count }}</td>
+
+    <td>
+
+        <div class="preview-images">
+
+        {% for image in item.preview_images %}
+
+            <img
+                src="{{ image.file_path }}"
+                class="preview-image"
+            >
+
+        {% endfor %}
+
+        </div>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+<div class="pagination">
+
+    {% if page > 1 %}
+        <a href="/tags?page={{ page - 1 }}">
+            前へ
+        </a>
+    {% endif %}
+
+    <span>ページ {{ page }}</span>
+
+    <a href="/tags?page={{ page + 1 }}">
+        次へ
+    </a>
+
+</div>
+</table>
+
+</body>
+</html>

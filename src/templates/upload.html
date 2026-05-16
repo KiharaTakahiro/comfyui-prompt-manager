@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>アップロード</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>画像アップロード</h1>
+
+<div class="topbar">
+    <a href="/">ホーム</a>
+    <a href="/upload">アップロード</a>
+    <a href="/images">画像</a>
+    <a href="/image-groups">画像グループ</a>
+    <a href="/tags">タグ</a>
+</div>
+
+<form
+    action="/upload"
+    method="post"
+    enctype="multipart/form-data"
+    class="upload-form"
+>
+
+    <label>ファイルを選択</label>
+    <input
+        type="file"
+        name="files"
+        multiple
+    >
+
+    <h3>既存のグループを選択</h3>
+
+    <select name="image_group_id">
+        <option value="">グループなし</option>
+
+        {% for group in groups %}
+            <option value="{{ group.id }}">
+                {{ group.title }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <h3>または新しいグループを作成</h3>
+
+    <input
+        type="text"
+        name="new_group_title"
+        placeholder="新しいグループ名"
+    >
+
+    <textarea
+        name="new_group_description"
+        placeholder="説明"
+    ></textarea>
+
+    <button type="submit">
+        アップロード
+    </button>
+
+</form>
+
+</body>
+</html>

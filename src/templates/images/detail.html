@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>画像詳細</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>画像詳細</h1>
+
+<div class="topbar">
+    <a href="/">ホーム</a>
+    <a href="/upload">アップロード</a>
+    <a href="/images">画像</a>
+    <a href="/image-groups">画像グループ</a>
+    <a href="/tags">タグ</a>
+</div>
+
+<div class="detail-container">
+    <img
+        src="{{ image.file_path }}"
+        class="detail-image"
+    >
+
+    <div class="image-info">
+        <h2>モデル</h2>
+        <p>{{ image.model_name }}</p>
+
+        <h2>使用LoRA</h2>
+        {% if loras %}
+            <ul>
+            {% for lora in loras %}
+                <li>
+                    {{ lora.name }}
+                    {% if lora.weight is not none %}
+                        ({{ lora.weight }})
+                    {% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>なし</p>
+        {% endif %}
+
+        <h2>サンプラー</h2>
+        <p>{{ image.sampler }}</p>
+
+        <h2>CFG</h2>
+        <p>{{ image.cfg }}</p>
+
+        <h2>ステップ</h2>
+        <p>{{ image.steps }}</p>
+
+        <h2>ポジティブプロンプト</h2>
+        <textarea readonly>{{ image.positive_prompt }}</textarea>
+
+        <h2>ネガティブプロンプト</h2>
+        <textarea readonly>{{ image.negative_prompt }}</textarea>
+    </div>
+</div>
+<hr>
+
+<form
+    action="/images/{{ image.id }}/delete"
+    method="post"
+>
+
+    <button
+        type="submit"
+        onclick="return confirm('この画像を削除しますか？')"
+    >
+        画像を削除
+    </button>
+
+</form>
+</body>
+</html>

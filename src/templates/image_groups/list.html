@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>画像グループ</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>画像グループ</h1>
+
+<div class="topbar">
+    <a href="/">ホーム</a>
+    <a href="/upload">アップロード</a>
+    <a href="/images">画像</a>
+    <a href="/image-groups">画像グループ</a>
+    <a href="/tags">タグ</a>
+</div>
+
+<div class="grid">
+
+{% for group in groups %}
+
+<a
+    href="/image-groups/{{ group.id }}"
+    class="card"
+>
+{% if group.thumbnail %}
+    <img
+        src="{{ group.thumbnail }}"
+        class="group-image"
+    >
+{% endif %}
+
+<h2 class="group-title">
+    {{ group.title }}
+</h2>
+
+<p class="group-description">
+    {{ group.description }}
+</p>
+</a>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
